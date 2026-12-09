@@ -65,3 +65,10 @@ header p{margin:6px 0 0}
 .dentro-app .nota{color:var(--tinta);font-size:17px;margin:14px 0 0}
 .dentro-app[hidden]{display:none}
 .portada .nota a{color:var(--superficie);text-decoration:underline;text-underline-offset:3px}
+
+/* QR para quien entra desde la computadora */
+.qr{display:flex;gap:18px;align-items:center;background:var(--superficie);border:2px solid var(--linea);border-radius:18px;padding:16px 18px;margin:16px 0 8px}
+.qr img{flex:none;width:140px;height:140px;border-radius:8px}
+.qr p{margin:0;color:var(--suave);font-size:17px;line-height:1.45}
+.qr b{color:var(--tinta)}
+@media (pointer:coarse) and (max-width:600px){.qr{display:none}}

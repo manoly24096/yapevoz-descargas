@@ -19,15 +19,6 @@
 </head>
 <body><main>
 
-<!-- Navegadores dentro de apps (TikTok, Facebook, Instagram…) bloquean la descarga del APK sin avisar. -->
-<section id="dentro-app" class="dentro-app" hidden>
-<h2>Ábrelo en Chrome para descargar</h2>
-<p id="aviso-texto">Estás viendo esta página dentro de <b id="app-nombre">otra app</b>, y desde aquí Android no deja descargar AvisaPago.</p>
-<a id="abrir-chrome" class="boton grande" href="#">Abrir en Chrome</a>
-<button id="copiar-enlace" class="boton linea" type="button">Copiar enlace</button>
-<p class="nota">¿No se abre? Toca <b>⋯</b> arriba a la derecha y elige <b>Abrir en el navegador</b>. O copia el enlace y pégalo en Chrome.</p>
-</section>
-
 <p class="marca">
 <svg viewBox="14 14 80 80" aria-hidden="true"><rect x="14" y="14" width="80" height="80" rx="20" fill="#F7C341"/><path fill="#0F7B43" d="M54,36A18,18 0 1,1 54,72A18,18 0 1,1 54,36Z"/><path d="M54.5,46.5A4.5,4.5 0 1,0 50,53A4.5,4.5 0 1,1 45.5,59.5M57,62L61.5,45" fill="none" stroke="#FFF8E7" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.7,40.2A24,24 0 0,1 73.7,67.8M79.4,36.2A31,31 0 0,1 79.4,71.8M34.3,40.2A24,24 0 0,0 34.3,67.8M28.6,36.2A31,31 0 0,0 28.6,71.8" fill="none" stroke="#0F7B43" stroke-width="4.2" stroke-linecap="round"/></svg>
 AvisaPago
@@ -36,9 +27,13 @@ AvisaPago
 <section class="portada">
 <h1>Si no habla, <span>no te pagaron</span></h1>
 <p>AvisaPago dice en voz alta cada pago por Yape o Plin que llega a tu negocio. Así una captura falsa ya no te engaña.</p>
-<a class="boton grande" href="https://github.com/manoly24096/yapevoz-descargas/releases/latest/download/YaLlego.apk">Descargar para Android</a>
-<p class="nota">Para celulares con Android 8 o más nuevo.</p>
-<p class="nota" id="desde-app" hidden><a href="#dentro-app" id="ver-ayuda">¿Lo abriste desde TikTok, Facebook o Instagram? Toca aquí</a></p>
+<a class="boton grande play" href="https://play.google.com/store/apps/details?id=pe.yapevoz">▶ Descargar en Google Play</a>
+<p class="nota">Descárgala segura desde Play Store. Para celulares con Android 8 o más nuevo.</p>
+</section>
+
+<section class="qr">
+<img src="qr-play.png" width="180" height="180" alt="Código QR para descargar AvisaPago en Google Play">
+<p><b>¿Estás en la computadora?</b><br>Escanea el código con la cámara de tu celular y se abre AvisaPago en Play Store.</p>
 </section>
 
 <div class="voz">
@@ -55,11 +50,11 @@ AvisaPago
 
 <h2>Cómo instalarla</h2>
 <ol class="pasos">
-<li>Toca <b>Descargar para Android</b> desde tu celular.</li>
-<li>Abre el archivo <b>YaLlego.apk</b>. Si Android pregunta, toca <b>Configuración</b>, activa <b>Permitir de esta fuente</b>, vuelve y toca <b>Instalar</b>.</li>
+<li>Toca <b>Descargar en Google Play</b> desde tu celular. O busca <b>AvisaPago</b> en Play Store.</li>
+<li>Toca <b>Instalar</b> y espera unos segundos.</li>
 <li>Abre AvisaPago y sigue la guía con voz. Ella te lleva paso a paso.</li>
 </ol>
-<a class="boton grande" href="https://github.com/manoly24096/yapevoz-descargas/releases/latest/download/YaLlego.apk">Descargar para Android</a>
+<a class="boton grande play" href="https://play.google.com/store/apps/details?id=pe.yapevoz">▶ Descargar en Google Play</a>
 
 <section class="confianza">
 <h2>Tus pagos se quedan en tu celular</h2>
@@ -73,64 +68,14 @@ AvisaPago
 <footer>AvisaPago es un producto de Tu Web Accesible (Perú). No está afiliado a Yape, a Plin ni al BCP.</footer>
 </main>
 <script>
+// En Android, el botón abre directo la app de Play Store, también desde TikTok, Facebook o Instagram.
+// Si no se puede, el navegador sigue al enlace normal de Play Store.
 (function () {
-  var ua = navigator.userAgent || '';
-  var url = 'https://manoly24096.github.io/yapevoz-descargas/';
-  var aviso = document.getElementById('dentro-app');
-  var titulo = aviso.querySelector('h2');
-  var texto = document.getElementById('aviso-texto');
-
-  // Diagnóstico: abrir la web con #ua muestra cómo se identifica el navegador (para soporte).
-  if (location.hash === '#ua') {
-    var d = document.createElement('p'); d.className = 'nota'; d.style.wordBreak = 'break-all';
-    d.textContent = ua; document.querySelector('main').prepend(d);
-  }
-  if (!/Android/i.test(ua)) return;
-
-  document.getElementById('abrir-chrome').href = 'intent://manoly24096.github.io/yapevoz-descargas/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
-  var copiar = document.getElementById('copiar-enlace');
-  copiar.addEventListener('click', function () {
-    var listo = function () { copiar.textContent = 'Enlace copiado ✓'; };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, function () { prompt('Copia este enlace:', url); });
-    else prompt('Copia este enlace:', url);
-  });
-  function mostrar() { aviso.hidden = false; aviso.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-
-  // 0) Enlace fijo bajo el botón (siempre en Android): no depende de reconocer el navegador.
-  var desde = document.getElementById('desde-app');
-  desde.hidden = false;
-  function generico(t, extra) {
-    titulo.textContent = t;
-    texto.textContent = 'Desde TikTok, Facebook o Instagram Android no deja descargar AvisaPago. Ábrelo en Chrome y toca Descargar ahí.' + (extra || '');
-  }
-  document.getElementById('ver-ayuda').addEventListener('click', function (e) {
-    e.preventDefault(); desde.hidden = true; generico('Ábrelo en Chrome para descargar'); mostrar();
-  });
-
-  // 1) Navegador dentro de una app conocida: se avisa desde el inicio y Descargar lleva al aviso.
-  var apps = [[/musical_ly|Bytedance|TikTok|trill_|aweme/i, 'TikTok'], [/FBAN|FBAV|FB_IAB|FBIOS/i, 'Facebook'],
-    [/Instagram/i, 'Instagram'], [/Snapchat/i, 'Snapchat'], [/\bLine\//i, 'LINE'], [/; wv\)/, 'otra app']];
-  var nombre = null;
-  for (var i = 0; i < apps.length; i++) if (apps[i][0].test(ua)) { nombre = apps[i][1]; break; }
-  var botones = document.querySelectorAll('a[href$="YaLlego.apk"]');
-  if (nombre) {
-    document.getElementById('app-nombre').textContent = nombre;
-    desde.hidden = true;
-    aviso.hidden = false;
-    for (var j = 0; j < botones.length; j++) botones[j].addEventListener('click', function (e) { e.preventDefault(); mostrar(); });
-    return;
-  }
-
-  // 2) Si no se reconoce el navegador: tras tocar Descargar, si a los 4 s la página sigue a la vista,
-  //    se ofrece la misma ayuda (en Chrome normal la descarga ya empezó y el aviso no estorba).
-  for (var k = 0; k < botones.length; k++) botones[k].addEventListener('click', function () {
-    setTimeout(function () {
-      if (document.visibilityState !== 'visible' || !aviso.hidden) return;
-      generico('¿No empezó la descarga?', ' Si la descarga sí empezó, ignora este aviso.');
-      desde.hidden = true;
-      mostrar();
-    }, 4000);
-  });
+  if (!/Android/i.test(navigator.userAgent || '')) return;
+  var web = 'https://play.google.com/store/apps/details?id=pe.yapevoz';
+  var intent = 'intent://details?id=pe.yapevoz#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  var b = document.querySelectorAll('a.play');
+  for (var i = 0; i < b.length; i++) b[i].href = intent;
 })();
 </script>
 </body></html>
