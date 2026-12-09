@@ -72,3 +72,8 @@ header p{margin:6px 0 0}
 .qr p{margin:0;color:var(--suave);font-size:17px;line-height:1.45}
 .qr b{color:var(--tinta)}
 @media (pointer:coarse) and (max-width:600px){.qr{display:none}}
+
+/* Insignia oficial de Google Play (sin modificar, enlazada a la ficha) */
+.insignia{display:block;width:max-content;margin:0 auto;border-radius:12px}
+.insignia img{display:block;width:260px;height:auto}
+.insignia:active{transform:translateY(2px)}
